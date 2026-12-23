@@ -3,7 +3,7 @@ import { Poppins, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "sonner";
-import Script from "next/script";
+import SmartsuppChat from "@/components/SmartsuppChat";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -91,10 +91,8 @@ export default function RootLayout({
 
         {/* LiveChat - Jovo */}
 
-        <Script
-          src="//code.jivosite.com/widget/Vfcat1fGzM"
-          strategy="afterInteractive"
-        />
+        {/* LiveChat - Smartsupp */}
+        <SmartsuppChat project="TradeHiveCapital" website="tradehivecapital.com" color="#000080" />
       </body>
     </html>
   );
