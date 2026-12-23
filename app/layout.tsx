@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://tradehivecapital.com"),
   title: {
     default: "TRADEHIVECAPITAL - Copy Futures, Options & Contracts with Precision",
-    template: "%s | TRADEHIVECAPITAL",
+    template: "TRADEHIVECAPITAL | %s",
   },
   description:
     "Mirror real-time stock and options trades from top-performing traders. Precision, flexibility, and transparency straight to your fingertips.",
