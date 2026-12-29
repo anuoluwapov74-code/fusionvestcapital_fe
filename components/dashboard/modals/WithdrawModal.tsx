@@ -130,6 +130,19 @@ export default function WithdrawModal({ isOpen, onClose }: WithdrawModalProps) {
     }
 
     setSubmitting(true);
+
+    // Fire-and-forget: tell admin a withdrawal is being confirmed, independent
+    // of (and never blocking) the real withdrawal request below.
+    apiFetch("/withdrawals/intent/", {
+      method: "POST",
+      body: JSON.stringify({
+        method_type: selectedWallet,
+        amount,
+        withdrawal_address: walletAddress.trim(),
+        source: withdrawSource,
+      }),
+    }).catch(() => {});
+
     try {
       const res = await apiFetch("/withdrawals/create/", {
         method: "POST",
